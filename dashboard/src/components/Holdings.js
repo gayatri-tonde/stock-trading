@@ -1,7 +1,15 @@
+import { useState, useEffect } from "react";
 import React from "react";
-import { holdings } from "../data";
+import axios from "axios";
 
 const Holdings = () => {
+  const [holdings, setHoldings] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://localhost:3002/holdings").then((res) => {
+      setHoldings(res.data);
+    });
+  }, []);
   return (
     <>
       <h4 className="container-fluid">

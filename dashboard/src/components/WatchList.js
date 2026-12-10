@@ -1,12 +1,7 @@
 import React, { useState } from "react";
 import { watchlist } from "../data";
-import {
-  KeyboardArrowDown,
-  KeyboardArrowUp,
-  MoreHoriz,
-  BarChartOutlined,
-} from "@mui/icons-material";
-import { Tooltip, Grow } from "@mui/material";
+import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
+import WatchActions from "./WatchActions";
 
 const WatchList = () => {
   return (
@@ -60,50 +55,5 @@ const WatchlistItem = ({ stock }) => {
       </div>
       {showWatchActions && <WatchActions uid={stock.name} />}
     </li>
-  );
-};
-
-const WatchActions = ({ uid }) => {
-  return (
-    <span className="actions">
-      <span>
-        <Tooltip
-          title="Buy(B)"
-          placement="top"
-          arrow
-          TransistionComponents={Grow}
-        >
-          <button className="buy">Buy</button>
-        </Tooltip>
-        <Tooltip
-          title="Sell(S)"
-          placement="top"
-          arrow
-          TransistionComponents={Grow}
-        >
-          <button className="sell">Sell</button>
-        </Tooltip>
-        <Tooltip
-          title="Analytics(A)"
-          placement="top"
-          arrow
-          TransistionComponents={Grow}
-        >
-          <button className="action">
-            <BarChartOutlined className="icon" />
-          </button>
-        </Tooltip>
-        <Tooltip
-          title="More"
-          placement="top"
-          arrow
-          TransistionComponents={Grow}
-        >
-          <button className="action">
-            <MoreHoriz className="icon" />
-          </button>
-        </Tooltip>
-      </span>
-    </span>
   );
 };

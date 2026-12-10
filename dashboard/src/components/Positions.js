@@ -1,7 +1,16 @@
 import React from "react";
-import { positions } from "../data";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 const Positions = () => {
+  const [positions, setPositions] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://localhost:3002/positions").then((res) => {
+      setPositions(res.data);
+    });
+  }, []);
+
   return (
     <>
       <h4>Positions ({positions.length})</h4>
