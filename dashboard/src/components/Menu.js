@@ -1,98 +1,62 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React from "react";
+import { NavLink } from "react-router-dom";
 
 const Menu = () => {
-  const [selectedMenu, setSelectedMenu] = useState(0);
-
-  function handleSelectedMenu(index) {
-    setSelectedMenu(index);
-  }
-
   function handleProfileClick() {
     return;
   }
 
   return (
     <div className="menu-container">
-      <img src="Finora Green Fintech Logo.png" style={{ width: "15%" }} />
+      <img src="/Finora Green Fintech Logo.png" alt="Finora" className="logo" />
       <div className="menus">
-        <ul className="mt-4">
+        <ul className="m-2">
           <li>
-            <Link
+            <NavLink
               to="/"
-              style={{
-                color: selectedMenu === 0 ? "#00a86b" : "black",
-                textDecoration: "none",
-              }}
-              onClick={() => {
-                handleSelectedMenu(0);
-              }}
+              end
+              className={({ isActive }) => (isActive ? "active" : "")}
             >
               <p>Dashboard</p>
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/orders"
-              style={{
-                color: selectedMenu === 1 ? "#00a86b" : "black",
-                textDecoration: "none",
-              }}
-              onClick={() => {
-                handleSelectedMenu(1);
-              }}
+              className={({ isActive }) => (isActive ? "active" : "")}
             >
               <p>Orders</p>
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/holdings"
-              style={{
-                color: selectedMenu === 2 ? "#00a86b" : "black",
-                textDecoration: "none",
-              }}
-              onClick={() => {
-                handleSelectedMenu(2);
-              }}
+              className={({ isActive }) => (isActive ? "active" : "")}
             >
               <p>Holdings</p>
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/positions"
-              style={{
-                color: selectedMenu === 3 ? "#00a86b" : "black",
-                textDecoration: "none",
-              }}
-              onClick={() => {
-                handleSelectedMenu(3);
-              }}
+              className={({ isActive }) => (isActive ? "active" : "")}
             >
               <p>Positions</p>
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/funds"
-              className="links"
-              style={{
-                color: selectedMenu === 4 ? "#00a86b" : "black",
-                textDecoration: "none",
-              }}
-              onClick={() => {
-                handleSelectedMenu(4);
-              }}
+              className={({ isActive }) => (isActive ? "active" : "")}
             >
               <p>Funds</p>
-            </Link>
+            </NavLink>
           </li>
         </ul>
         <hr />
         <div className="profile" onClick={handleProfileClick}>
           <div className="avatar">ZU</div>
-          <p className="username mt-3">USERID</p>
+          <p className="username ">USERID</p>
         </div>
       </div>
     </div>

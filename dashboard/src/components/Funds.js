@@ -75,6 +75,9 @@ const Funds = () => {
         </div>
 
         <div className="col">
+          <span>
+            <p>Commodity</p>
+          </span>
           <div className="commodity">
             <p>You don't have a commodity account</p>
             <Link className="btn btn-blue">Open Account</Link>

@@ -9,9 +9,27 @@ const Holdings = () => {
     axios.get("http://localhost:3002/holdings").then((res) => {
       setHoldings(res.data);
     });
-  }, []);
+  }, [holdings]);
   return (
     <>
+      <div className="row m-5 ">
+        <div className="col py-2  text-center card">
+          <h5>
+            29,875.<small className="fs-6">55</small>
+          </h5>
+          <p>Total investment</p>
+        </div>
+        <div className="col  py-2  text-center  card">
+          <h5>
+            31,428.<small className="fs-6">95</small>
+          </h5>
+          <p>Current value</p>
+        </div>
+        <div className="col  py-2 text-center card">
+          <h5>1,553.40 (+5.20%)</h5>
+          <p>P&L</p>
+        </div>
+      </div>
       <h4 className="container-fluid">
         Holdings
         <span className="text-left"> ({holdings.length})</span>
@@ -52,25 +70,6 @@ const Holdings = () => {
             );
           })}
         </table>
-      </div>
-
-      <div className="row m-5 ">
-        <div className="col py-2  text-center card">
-          <h5>
-            29,875.<small className="fs-6">55</small>
-          </h5>
-          <p>Total investment</p>
-        </div>
-        <div className="col  py-2 mx-3 text-center  card">
-          <h5>
-            31,428.<small className="fs-6">95</small>
-          </h5>
-          <p>Current value</p>
-        </div>
-        <div className="col  py-2 text-center card">
-          <h5>1,553.40 (+5.20%)</h5>
-          <p>P&L</p>
-        </div>
       </div>
     </>
   );
